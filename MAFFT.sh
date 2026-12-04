@@ -33,10 +33,15 @@ mkdir -p "$COMB" "$ALN/logs"
 to gather the loci that were similar from each sample
 
 ##### STEP 1: one supercontig per specimen per locus -> one FASTA per locus #####
-FLAGS="$COMB/../possible_paralogs.tsv"
+
+##create output file recording loci with possible paralogs
+FLAGS="$COMB/../possible_paralogs.tsv" #can change the name to create a new .tsv for different runs
 : > "$FLAGS"
 
+#move into assembly root directory
 cd "$ASM" || exit 1
+
+#loop over sample names from $NAMES
 while read -r s; do
   [ -z "$s" ] && continue
   for d in "$s"/*/; do
@@ -47,7 +52,7 @@ while read -r s; do
     awk -v s="$s" -v loc="$clean" -v minlen=$MINLEN -v flags="$FLAGS" '
       function consider(   L, sc) {
         L = length(seq)
-        if (L < minlen) return
+        if (L < minlen) return #ignore contigs shorter than the minimum length threshold
         sc = L * cov
         if (sc > best) { second = best; best = sc; bseq = seq }
         else if (sc > second) { second = sc }
@@ -70,7 +75,11 @@ while read -r s; do
 done < "$NAMES"
 
 ##### STEP 2: align with mafft #####
+##the settings used for mafft "--localpair", "--maxiterate 1000" for high accuracy alignment, 
+##"--adjustdirection" to orient reverse complement reads, "--thread 1" for 1 thread per job
+
 export ALN MINSEQ
+
 align_locus() {
   f=$1
   b=$(basename "$f" .fasta)
@@ -79,6 +88,7 @@ align_locus() {
     mafft --localpair --maxiterate 1000 --adjustdirection --thread 1 "$f" 2> "$ALN/logs/$b.log" \
       | sed 's/^>_R_/>/' > "$ALN/$b.aln.fasta"
   else
+    #record loci that have fewer sequences than MINSEQ
     echo "$b: only $n sequences, skipped" >> "$ALN/logs/skipped.txt"
   fi
 }
@@ -86,5 +96,6 @@ export -f align_locus
 
 parallel -j $SLURM_CPUS_PER_TASK --eta align_locus ::: "$COMB"/*.fasta
 
+#summary
 echo "Alignments: $(ls $ALN/*.aln.fasta | wc -l)"
 echo "Skipped: $(wc -l < $ALN/logs/skipped.txt 2>/dev/null || echo 0)"
