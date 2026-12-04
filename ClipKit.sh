@@ -19,5 +19,6 @@ ALN=path to aligned loci
 TRIM=path to output directory for trimmed loci
 mkdir -p $TRIM
 
+#run clipkit using the default settings
 parallel -j $SLURM_CPUS_PER_TASK \
   "clipkit {} -o $TRIM/{/.}.trim.fasta" ::: $ALN/*.aln.fasta
