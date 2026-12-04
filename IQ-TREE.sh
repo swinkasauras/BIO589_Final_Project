@@ -33,4 +33,11 @@ b=$(basename "$FILE" .aln.trim.fasta)
 echo "Processing file: $FILE"
 
 # Run IQ-TREE
+
+#The IQ-TREE settings used are "--bb 1000" for 1000 ultrafast bootstrap (UFboot) replicates,
+# "-wbt" to write bootstrap trees to an output file, "-nm 2000" to set max iterations to 2000, 
+# "-ninit 250" to build 250 initial parsimony trees, "-ntop 50" to evauluate top 50 initial
+# candidate trees, "-T" to use 1 CPU thread, "--prefix" sets the output prefix, "redo" forces
+# a complete run, "quiet" to keep logs compact
+
 iqtree2 -s "$FILE" -bb 1000 -wbt -nm 2000 -ninit 250 -ntop 50 -T 1 --prefix "$OUT/$b" -redo -quiet
