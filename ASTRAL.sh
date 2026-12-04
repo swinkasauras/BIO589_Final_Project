@@ -37,6 +37,6 @@ module load astral
 #run astral
 astral \
 -i /path_to/gene_trees.tre \
--b /path_to/astral_boot_abs.txt \
+-b /path_to/astral_boot_abs.txt \ #multi-locus bootstrapping with 100 replicates
 -o /output_file_path/astral.tre #use the path to designate where you want your output file to end up
 
