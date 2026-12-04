@@ -36,7 +36,8 @@ The order of following the scripts for this pipeline as saved in the github repo
 1. **MAFFT**: Using the modules "mafft" and "parallel"
 2. **ClipKit**: Using the modules "parallel" and "python 3.9 or higher"
 3. **IQ-TREE**: Using the iqtree module which runs iqtree2 
-4. **ASTRAL**: Using the astral module which runs ASTRAL-III 
+4. **ASTRAL**: Using the astral module which runs ASTRAL-III
+5. Viewing the tree
 
 —then done!
 
