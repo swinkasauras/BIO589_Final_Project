@@ -1,8 +1,3 @@
-I created a .txt file with a list of the names of the files I wanted to include in the analysis 
--> namelist.txt
-
-#Create a SLURM script for our MAFFT analysis
-
 #!/bin/bash
 #SBATCH --job-name=mafft
 #SBATCH --output=mafft_%j.out
@@ -28,9 +23,9 @@ MINSEQ=11 #adjust number to be 2/3 number of input samples
 rm -rf "$COMB"
 mkdir -p "$COMB" "$ALN/logs"
 
-#I had to have help to create this code based on how my data was organized, typically if you use HybPiper to create the contigs you can just use 
-`retrieve` from HybPiper's functions to get the contigs organized; however the data I recieved was organized in a particular way that made it difficult
-to gather the loci that were similar from each sample
+##I had to have help to create this code based on how my data was organized, typically if you use HybPiper to create the contigs you can just use 
+##`retrieve` from HybPiper's functions to get the contigs organized; however the data I recieved was organized in a particular way that made it difficult
+##to gather the loci that were similar from each sample
 
 ##### STEP 1: one supercontig per specimen per locus -> one FASTA per locus #####
 
